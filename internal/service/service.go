@@ -8,10 +8,12 @@ import (
 )
 
 func isMorse(s string) bool {
-	if strings.Contains(s, ".") || strings.Contains(s, "-"){
-		return true
+	for _, r := range s {
+		if r != '.' && r != '-' && r != ' ' && r != '\n' && r != '\r' {
+			return false
+		}
 	}
-	return false
+	return true
 }
 
 // Convert узнает формат полученной строки и конвертирует ее в текст/морзе

@@ -9,11 +9,11 @@ import (
 )
 
 type Server struct {
-	logger *log.Logger
+	logger     *log.Logger
 	httpServer *http.Server
 }
 
-func New( logger *log.Logger) *Server {
+func New(logger *log.Logger) *Server {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/", handlers.Index)
@@ -24,7 +24,7 @@ func New( logger *log.Logger) *Server {
 		Handler:      mux,
 		ErrorLog:     logger,
 		ReadTimeout:  5 * time.Second,
-		WriteTimeout:  10 * time.Second,
+		WriteTimeout: 10 * time.Second,
 		IdleTimeout:  15 * time.Second,
 	}
 

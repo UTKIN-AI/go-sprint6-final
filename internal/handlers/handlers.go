@@ -30,6 +30,7 @@ func Upload(w http.ResponseWriter, r *http.Request) {
 
 	file, header, err := r.FormFile("myFile")
 	if err != nil {
+		file, header, err = r.FormFile("file")
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
@@ -42,6 +43,9 @@ func Upload(w http.ResponseWriter, r *http.Request) {
 	}
 	text := string(data)
 	result, err := service.Convert(text)
+	if err != nil {
+
+	}
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
